@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Diadochi — Wars of the Successors</title>
+<meta name="description" content="A 2D grand strategy game set in the Diadochi Wars. Choose a Successor of Alexander, raise armies, forge alliances and seize the diadem.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="title-open">
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark">Δ</div>
+      <div class="brand-text"><div class="brand-title">DIADOCHI</div><div class="brand-sub">Wars of the Successors</div></div>
+    </div>
+    <div id="resource-strip" class="resource-strip"></div>
+    <div class="top-actions">
+      <div id="date-chip" class="date-chip"></div>
+      <button id="btn-diplomacy" class="top-btn" title="Envoys, treaties and war (D)"><span class="top-btn-ico">✉</span><span>Great Game</span></button>
+      <button id="btn-chronicle" class="top-btn" title="Chronicle of your campaign (C)"><span class="top-btn-ico">§</span><span>Chronicle</span></button>
+      <button id="btn-help" class="top-btn icon-only" title="Field manual (H)" aria-label="Help">?</button>
+    </div>
+  </header>
+
+  <main id="workspace">
+    <aside id="left-panel" class="panel side-panel">
+      <div class="panel-head"><span class="eyebrow">Your Realm</span><button class="icon-btn mobile-close" data-action="close-drawers" aria-label="Close panel">×</button></div>
+      <div id="realm-card" class="realm-card"></div>
+      <div id="objective-card" class="objective-card"></div>
+      <div class="section-head"><span>Armies in the Field</span><span id="army-count" class="pill"></span></div>
+      <div id="army-list" class="army-list"></div>
+      <div id="left-foot" class="left-foot"></div>
+    </aside>
+
+    <section id="map-frame" aria-label="Map of the Successor kingdoms">
+      <canvas id="map-canvas"></canvas>
+      <div id="map-ribbon" class="map-ribbon"></div>
+      <div class="map-controls">
+        <button id="zoom-in" class="map-ctrl" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="zoom-out" class="map-ctrl" title="Zoom out" aria-label="Zoom out">−</button>
+        <button id="zoom-fit" class="map-ctrl wide" title="Show the whole world">Fit</button>
+      </div>
+      <div id="map-legend" class="map-legend">
+        <span><i class="lg-dot you"></i>Your armies</span>
+        <span><i class="lg-dot foe"></i>Rival armies</span>
+        <span><i class="lg-swatch"></i>Lit land = March</span>
+      </div>
+      <div id="map-toasts" class="map-toasts"></div>
+    </section>
+
+    <aside id="right-panel" class="panel side-panel">
+      <div id="detail-content" class="detail-content"></div>
+      <div class="turn-footer">
+        <div id="turn-hint" class="turn-hint"></div>
+        <button id="end-turn-btn" class="btn end-turn"><span id="end-turn-label">End Season</span><small id="end-turn-sub"></small></button>
+      </div>
+    </aside>
+  </main>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile controls">
+    <button data-action="toggle-left"><span>🛡</span><b>Host</b></button>
+    <button data-action="toggle-right"><span>⚖</span><b>Council</b></button>
+    <button data-action="close-drawers" class="nav-map"><span>🗺</span><b>Map</b></button>
+    <button data-action="mobile-end" class="nav-end"><span>⏳</span><b>End Turn</b></button>
+  </nav>
+</div>
+
+<div id="drawer-scrim" class="drawer-scrim" data-action="close-drawers"></div>
+
+<!-- Title / faction select screen -->
+<div id="title-screen" class="title-screen">
+  <div class="title-rays"></div>
+  <div class="title-meander top"></div>
+  <div class="title-inner">
+    <div class="title-kicker">ΟΙ ΔΙΑΔΟΧΟΙ <span>·</span> 321 BC</div>
+    <h1 class="game-title">DIADOCHI</h1>
+    <div class="title-ornament"><span></span><i>⚔</i><span></span></div>
+    <h2 class="game-subtitle">WARS OF THE SUCCESSORS</h2>
+    <p class="title-lede">Alexander is dead. His generals command the finest armies the world has ever seen — and each believes the empire should be his. Choose your house, seize the diadem, and make the world yours.</p>
+    <div id="faction-grid" class="faction-grid"></div>
+    <div class="title-footer">
+      <div class="title-actions">
+        <button id="btn-start" class="btn primary big">Claim the Diadem <span>▸</span></button>
+        <button id="btn-howto" class="btn ghost">How to Play</button>
+        <button id="btn-load" class="btn ghost" disabled>Continue</button>
+      </div>
+      <div id="title-quote" class="title-quote"></div>
+    </div>
+  </div>
+  <div class="title-meander bottom"></div>
+</div>
+
+<div id="modal-overlay" class="modal-overlay hidden" aria-hidden="true">
+  <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/map.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
